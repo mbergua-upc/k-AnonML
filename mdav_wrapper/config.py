@@ -14,7 +14,7 @@ REPO_ROOT = os.path.dirname(WRAPPER_DIR)
 
 MDAV_SOURCE_DIR = os.path.join(REPO_ROOT, 'mdav_wrapper', 'mdav')
 MDAV_BUILD_DIR = os.path.join(MDAV_SOURCE_DIR, 'build')
-MDAV_RUNNER_CLASS = 'mdav.MdavRunner'
+MDAV_RUNNER_CLASS = 'mdav_wrapper.mdav.MdavRunner'
 
 # MDavExample.java is only an example (it needs a FileHelper class that is not in the repository) and is not compiled
 MDAV_EXCLUDED_SOURCES = ('MDavExample.java',)

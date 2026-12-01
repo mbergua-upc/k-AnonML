@@ -11,6 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.lines import Line2D
+import math
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "marta_results"
@@ -25,8 +26,8 @@ ANONYMIZERS = {"arx_sample": "ARX genetic", "mdav": "MDAV", "mondrian": "Mondria
 COLORS = {"arx_sample": "tab:purple", "mdav": "tab:gray", "mondrian": "tab:red", "ola": "tab:orange", "datafly": "tab:blue", "incognito": "tab:green"}
 
 
-ANONYMIZERS = {"mondrian": "Mondrian", "arx_sample": "ARX optimal"}
-COLORS = {"mondrian": "tab:red", "arx_sample": "tab:blue"}
+ANONYMIZERS = {"mondrian": "Mondrian", "arx_sample": "ARX optimal", "incognito": "Incoognito", "mdav": "MDAV", "datafly": "Datafly", "ola": "OLA", "tdg": "TDG"}
+COLORS = {"mondrian": "tab:red", "arx_sample": "tab:blue", "incognito": "tab:green", "mdav": "tab:gray", "datafly": "tab:orange", "ola": "tab:purple", "tdg": "tab:brown"}
 # metrica en la tabla de resultados, columna en el baseline, titulo, limite eje y
 METRICS = {
     "accuracy": ("accuracy", "accuracy", "Accuracy (%)", (0, 100)),
@@ -38,6 +39,13 @@ METRICS = {
 START_K = 2
 STOP_K = {"adult": 15000, "cahousing": 10000, "cmc": 735, "mgm": 415}
 STEP_K = {"adult": 198, "cahousing": 132, "cmc": 10, "mgm": 6}
+
+N = {
+    "adult": 30162,
+    "cahousing": 20640,
+    "cmc": 1473,
+    "mgm": 830,
+}
 
 
 def load_table(dataset, anonymizer, classifier):
@@ -60,7 +68,7 @@ def main():
     }
 
     for name, (col, base_col, title, ylim) in METRICS.items():
-        fig, axes = plt.subplots(4, 4, figsize=(30, 16), sharex=True, sharey=True)
+        fig, axes = plt.subplots(4, 4, figsize=(30, 16), sharex=False, sharey=True)
         for i, (c, c_label) in enumerate(CLASSIFIERS.items()):
             for j, (d, d_label) in enumerate(DATASETS.items()):
 
@@ -75,12 +83,30 @@ def main():
                 ax.axhline(zero, color="black", linestyle=":", linewidth=1.5)
                 ax.axhline(orig, color="gray", linestyle="--", linewidth=1.5)
 
-                ax.set_xlim(0, STOP_K[d])
+                ax.set_xlim(START_K, STOP_K[d])
                 ax.set_ylim(*ylim)
                 ax.set_title(f"{d_label} - {c_label}", fontsize=12)
                 ax.grid(alpha=0.3)
+
                 if i == 3:
                     ax.set_xlabel("k")
+
+                    # Secondary X-axis: n/k
+                    secax = ax.secondary_xaxis("bottom")
+
+                    # Use exactly the same tick positions as the main x-axis
+                    k_ticks = ax.get_xticks()
+                    k_ticks = k_ticks[(k_ticks >= START_K) & (k_ticks <= STOP_K[d])]
+
+                    secax.set_xticks(k_ticks)
+                    secax.set_xticklabels(
+                        [str(math.floor(N[d] / k)) for k in k_ticks]
+                    )
+
+                    # Move the secondary axis below the main x-axis
+                    secax.spines["bottom"].set_position(("outward", 40))
+                    secax.set_xlabel("Number of equivalence classes (floor(n/k))", labelpad=5)
+
                 if j == 0:
                     ax.set_ylabel(title)
 

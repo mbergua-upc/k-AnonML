@@ -25,7 +25,7 @@ START_K = 2
 STOP_K = {"adult": 15000, "cahousing": 10000, "cmc": 735, "mgm": 415}
 STEP_K = {"adult": 198, "cahousing": 132, "cmc": 10, "mgm": 6}
 
-CB_ALG = 'knn'
+CB_ALG = 'kmember'
 
 ARX_START_S = 3
 ARX_STOP_S = 3
@@ -66,6 +66,8 @@ def build_command(dataset, classifier, method):
             '--start-s', str(ARX_START_S),
             '--stop-s', str(ARX_STOP_S),
             '--step-s', str(ARX_STEP_S),
+            '--l-diversity', '0.65',
+            '--l-variant', 'entropy'
         ]
     return cmd
 
