@@ -98,6 +98,15 @@ USAGE:
                             --t-closeness FLOAT           enable t-closeness with this t (0-1)
                             --sensitive NAME              sensitive attribute for l-diversity /
                                                           t-closeness (default: target variable)
+        incognito         Incognito (full-domain generalization, no suppression). Without options
+                          it is k-anonymity (Incognito_K). Options:
+                            --l-diversity FLOAT           Incognito_L: k-anonymity and l-diversity with this l
+                            --l-variant {entropy,recursive}
+                                                          (default: entropy, distinct is not available)
+                            --c FLOAT                     c of the recursive (c,l)-diversity (default: 3.0)
+                            --t-closeness FLOAT           Incognito_T: k-anonymity and t-closeness (0-1)
+                            --sensitive NAME              (default: target variable)
+                          --l-diversity and --t-closeness cannot be used together.
 
     Examples:
         python baseline_with_repetitions.py --dataset adult --classifier knn --start-k 2 --stop-k 10 --step-k 2 mondrian
@@ -166,7 +175,19 @@ def build_anon_params(args, dataset, anon_method, target_var):
     elif str(anon_method).startswith('arx'):
         params.update(sensitive=args.sensitive or target_var, l_diversity=args.l_diversity,
                       l_variant=args.l_variant, t_closeness=args.t_closeness)
+    elif anon_method == AnonMethod.INCOGNITO.value and incognito_version(args) != 'K':
+        params.update(sensitive=args.sensitive or target_var, l_diversity=args.l_diversity,
+                      l_variant=args.l_variant, t_closeness=args.t_closeness)
+        if args.l_diversity is not None and args.l_variant == 'recursive':
+            params['c'] = args.c
     return params
+
+
+def incognito_version(args):
+    # Incognito version that the options select: K (default), L (--l-diversity) or T (--t-closeness)
+    if args.l_diversity is not None:
+        return 'L'
+    return 'T' if args.t_closeness is not None else 'K'
 
 
 def main(args):
@@ -382,7 +403,11 @@ def main(args):
                         )
 
                     elif anon_method == AnonMethod.INCOGNITO:
-                        anon_data = get_result_incognito(raw_data, header, k, gen_path, dataset, QI_INDEX)
+                        anon_data = get_result_incognito(
+                            raw_data, header, k, gen_path, dataset, QI_INDEX, incognito_version(args),
+                            sensitive=args.sensitive or target_var, l_diversity=args.l_diversity,
+                            l_variant=args.l_variant, c=args.c, t_closeness=args.t_closeness
+                        )
 
                     anon_seconds = time.perf_counter() - start_time
 
@@ -553,6 +578,15 @@ if __name__ == "__main__":
                        help='sensitive attribute for l-diversity / t-closeness (default: target variable)')
 
     parser_incognito = subparsers.add_parser(AnonMethod.INCOGNITO.value, help='incognito anonymization algorithm')
+    parser_incognito.add_argument('--l-diversity', default=None, type=float,
+                                  help='use Incognito_L: k-anonymity and l-diversity with this l (> 1)')
+    parser_incognito.add_argument('--l-variant', choices=['entropy', 'recursive'], default='entropy',
+                                  help='l-diversity variant (distinct l-diversity is not available in Incognito)')
+    parser_incognito.add_argument('--c', default=3.0, type=float, help='c of the recursive (c,l)-diversity')
+    parser_incognito.add_argument('--t-closeness', default=None, type=float,
+                                  help='use Incognito_T: k-anonymity and t-closeness with this t (0-1)')
+    parser_incognito.add_argument('--sensitive', default=None,
+                                  help='sensitive attribute for l-diversity / t-closeness (default: target variable)')
     parser.add_argument('--results-dir', default='results', help='folder where all results are stored')
     parser.add_argument('--debug', '-d', action='store_true', help='enable debugging')
     parser.add_argument('--verbose', '-v', action='count', default=0, help='increase output verbosity')
@@ -567,6 +601,9 @@ if __name__ == "__main__":
         exit(1)
     if args.step_k < 1 or args.start_k + args.step_k > args.stop_k:
         print("invalid step_k value")
+        exit(1)
+    if args.anon_method == AnonMethod.INCOGNITO.value and args.l_diversity is not None and args.t_closeness is not None:
+        print("incognito cannot combine --l-diversity and --t-closeness, use only one of them")
         exit(1)
 
     main(args)

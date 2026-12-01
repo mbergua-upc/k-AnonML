@@ -14,8 +14,8 @@ from matplotlib.lines import Line2D
 import math
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "marta_results"
-RESULTS = ROOT / "results"
+RESULTS = ROOT / "results_k-anon"
+RESULTS_L = ROOT / "results_l-diver"
 OUT_DIR = Path(__file__).resolve().parent
 
 DATASETS = {"adult": "ADULT", "cahousing": "CAHOUSING", "cmc": "CMC", "mgm": "MGM"}
@@ -26,8 +26,8 @@ ANONYMIZERS = {"arx_sample": "ARX genetic", "mdav": "MDAV", "mondrian": "Mondria
 COLORS = {"arx_sample": "tab:purple", "mdav": "tab:gray", "mondrian": "tab:red", "ola": "tab:orange", "datafly": "tab:blue", "incognito": "tab:green"}
 
 
-ANONYMIZERS = {"mondrian": "Mondrian", "arx_sample": "ARX optimal", "incognito": "Incoognito", "mdav": "MDAV", "datafly": "Datafly", "ola": "OLA", "tdg": "TDG"}
-COLORS = {"mondrian": "tab:red", "arx_sample": "tab:blue", "incognito": "tab:green", "mdav": "tab:gray", "datafly": "tab:orange", "ola": "tab:purple", "tdg": "tab:brown"}
+ANONYMIZERS = {"mondrian": "Mondrian", "arx_sample": "ARX optimal l-diversity (l=2)", "arx_optimal": "ARX optimal"}
+COLORS = {"mondrian": "tab:red", "arx_sample": "tab:blue", "arx_optimal": "tab:green"}
 # metrica en la tabla de resultados, columna en el baseline, titulo, limite eje y
 METRICS = {
     "accuracy": ("accuracy", "accuracy", "Accuracy (%)", (0, 100)),
@@ -40,6 +40,10 @@ START_K = 2
 STOP_K = {"adult": 15000, "cahousing": 10000, "cmc": 735, "mgm": 415}
 STEP_K = {"adult": 198, "cahousing": 132, "cmc": 10, "mgm": 6}
 
+
+STOP_K = {"adult": 102, "cahousing": 102, "cmc": 102, "mgm": 102}
+STEP_K = {"adult": 5, "cahousing": 5, "cmc": 5, "mgm": 5}
+
 N = {
     "adult": 30162,
     "cahousing": 20640,
@@ -49,8 +53,16 @@ N = {
 
 
 def load_table(dataset, anonymizer, classifier):
-    folder = RESULTS / dataset / anonymizer / classifier
-    files = sorted(folder.glob(f"{dataset}_{anonymizer}_{classifier}_k_*.csv"))
+    if anonymizer == "arx_sample":
+        folder = RESULTS_L / dataset / anonymizer / classifier
+        files = sorted(folder.glob(f"{dataset}_{anonymizer}_{classifier}_k_*.csv"))
+    elif anonymizer == "arx_optimal":
+        folder = RESULTS / dataset / "arx_sample" / classifier
+        files = sorted(folder.glob(f"{dataset}_arx_sample_{classifier}_k_*.csv"))
+    else:
+        folder = RESULTS / dataset / anonymizer / classifier
+        files = sorted(folder.glob(f"{dataset}_{anonymizer}_{classifier}_k_*.csv"))
+    
     if not files:
         raise FileNotFoundError(f"No hay tabla en {folder}")
     df = pd.read_csv(files[0])
