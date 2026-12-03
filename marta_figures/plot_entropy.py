@@ -1,16 +1,15 @@
-"""
-Plots the entropy l-diversity reached by the anonymized tables (computed by
-l_diversity_entropy.py) against k: one subplot per dataset in a 2x2 figure, and a
-horizontal line with the theoretical entropy.
 
-Everything is configured in the CONFIGURATION block below (no command line needed):
-  - FOLDERS: folders (relative to the project root, or absolute) that contain an l_entropy.csv.
-    Each one is drawn with its own color; the label is optional.
-  - Y_COLUMN: what is drawn in the left y axis. For the entropy columns the right axis shows the
-    same curve in the other scale (entropy l = exp(min entropy), or min entropy = ln(l)), so the
-    value of l can be read for every entropy. Options: the keys of LABELS.
-Run it from the editor or with: python marta_figures/plot_entropy.py
 """
+Plots entropy l-diversity against k, with one subplot per dataset.
+
+Colors identify anonymization methods.
+Line styles identify the type of l-diversity:
+  - results_l-diversity: continuous line (l-diversity, l=2)
+  - results: dotted line (entropy l-diversity, l=threshold)
+
+The horizontal theoretical threshold lines are also dotted.
+"""
+
 import math
 from pathlib import Path
 
@@ -22,97 +21,279 @@ import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
 
+
 ROOT = Path(__file__).resolve().parent.parent
 
 # ----------------------------- CONFIGURATION -----------------------------
-# folder with an l_entropy.csv -> label in the legend (None = "<folder> (<variant> l=<l>)")
+
+# Folder -> (legend label, line style)
 FOLDERS = {
-    "results": None,
+    "results_l-diversity": ("l-diversity (l=2)", "-"),
+    "results": ("Entropy l-diversity (l=threshold)", ":"),
 }
-METHOD = "arx_sample"  # anonymization method to plot
-Y_COLUMN = "min_entropy_no_suppressed"  # left y axis; the right axis shows the equivalent entropy l (l = exp(H))
-THRESHOLD = 1.75  # theoretical entropy l (in a min_entropy axis it is drawn at ln(THRESHOLD))
+
+# Method -> (legend label, color, marker)
+METHODS = {
+    "arx_sample": ("ARX", "tab:green", "o"),
+    "incognito": ("Incognito", "tab:purple", "s"),
+    "mondrian": ("Mondrian", "tab:red", "^"),
+}
+
+Y_COLUMN = "min_entropy_no_suppressed"
+
+# Theoretical entropy l for each dataset
+THRESHOLD = {
+    "adult": 1.3,
+    "cahousing": 1.75,
+    "cmc": 2.2,
+    "mgm": 1.6,
+}
+
 OUTPUT = Path(__file__).resolve().parent / "entropy_l.png"
+
 # --------------------------------------------------------------------------
 
-DATASETS = {"adult": "ADULT", "cahousing": "CAHOUSING", "cmc": "CMC", "mgm": "MGM"}
-COLORS = ["tab:blue", "tab:red", "tab:green", "tab:orange", "tab:purple", "tab:brown"]
+DATASETS = {
+    "adult": "ADULT",
+    "cahousing": "CAHOUSING",
+    "cmc": "CMC",
+    "mgm": "MGM",
+}
+
 LABELS = {
-    "entropy_l_no_suppressed": "Entropy l",
-    "min_entropy_no_suppressed": "Min entropy (ln)",
+    "entropy_l_no_suppressed": "Entropy (l = exp(H))",
+    "min_entropy_no_suppressed": "Min entropy (H = ln(l))",
     "distinct_l_no_suppressed": "Distinct l",
 }
+
+
 def _log(values):
-    with np.errstate(divide="ignore", invalid="ignore"):  # matplotlib also evaluates it at 0
+    with np.errstate(divide="ignore", invalid="ignore"):
         return np.log(values)
 
 
-# column -> (function to the other scale, its inverse, label of the right axis)
 SECONDARY_AXIS = {
-    "min_entropy_no_suppressed": (np.exp, _log, "Entropy l = exp(H)"),
-    "entropy_l_no_suppressed": (_log, np.exp, "Min entropy H = ln(l)"),
+    "min_entropy_no_suppressed": (
+        np.exp, _log, "Entropy l = exp(H)"
+    ),
+    "entropy_l_no_suppressed": (
+        _log, np.exp, "Min entropy H = ln(l)"
+    ),
 }
 
 
-def threshold_for(column):
-    """Theoretical value in the scale of `column` (None if it has no theoretical value)."""
+def threshold_for(column, dataset):
+    """Theoretical threshold in the scale of the selected column."""
     if column.startswith("min_entropy"):
-        return math.log(THRESHOLD)
-    return THRESHOLD if column.startswith("entropy_l") else None
+        return math.log(THRESHOLD[dataset])
+
+    if column.startswith("entropy_l"):
+        return THRESHOLD[dataset]
+
+    return None
 
 
-def load(folders, method):
-    """Returns {label: DataFrame} with the rows of `method` of the l_entropy.csv of every folder."""
-    series = {}
-    for folder, label in folders.items():
-        folder = Path(folder)
-        path = (folder if folder.is_absolute() else ROOT / folder) / "l_entropy.csv"
+def load():
+    """Load each folder independently, preserving its line style."""
+
+    groups = {}
+
+    for folder, (label, linestyle) in FOLDERS.items():
+
+        path = ROOT / folder / "l_entropy.csv"
+
         if not path.is_file():
-            print(f"No l_entropy.csv in {path.parent}")
+            print(f"WARNING: No l_entropy.csv in {path.parent}")
             continue
+
         df = pd.read_csv(path)
-        df = df[df["method"] == method]
+
+        # Normalize dataset names to avoid case-sensitive filtering.
+        df["dataset"] = df["dataset"].astype(str).str.strip().str.lower()
+
+        # Normalize method names.
+        df["method"] = df["method"].astype(str).str.strip().str.lower()
+
+        # Ensure numerical columns are numeric.
+        df["k"] = pd.to_numeric(df["k"], errors="coerce")
+        df[Y_COLUMN] = pd.to_numeric(df[Y_COLUMN], errors="coerce")
+
+        df = df.dropna(subset=["k", Y_COLUMN])
+
+        # Keep only configured methods.
+        df = df[df["method"].isin(METHODS)]
+
         if df.empty:
-            print(f"No rows for method '{method}' in {path}")
+            print(f"WARNING: No valid data in {path}")
             continue
-        for (variant, l_target), group in df.groupby(["l_variant", "l_target"]):
-            series[label or f"{folder.name} ({variant} l={l_target})"] = group
-    return series
+
+        groups[folder] = {
+            "data": df,
+            "label": label,
+            "linestyle": linestyle,
+        }
+
+        print(f"\nLoaded: {path}")
+        print(f"Total rows: {len(df)}")
+
+        # Diagnostic information, particularly useful for CMC.
+        for dataset in DATASETS:
+            dataset_df = df[df["dataset"] == dataset]
+            print(f"  {dataset.upper()}: {len(dataset_df)} rows")
+
+            for method in METHODS:
+                count = len(
+                    dataset_df[dataset_df["method"] == method]
+                )
+                print(f"    {method}: {count} rows")
+
+    return groups
 
 
 def main():
+
     if Y_COLUMN not in LABELS:
-        raise SystemExit(f"Y_COLUMN must be one of {list(LABELS)}")
-    series = load(FOLDERS, METHOD)
-    if not series:
+        raise SystemExit(
+            f"Y_COLUMN must be one of {list(LABELS)}"
+        )
+
+    groups = load()
+
+    if not groups:
         raise SystemExit("Nothing to plot")
+
     conversion = SECONDARY_AXIS.get(Y_COLUMN)
 
     fig, axes = plt.subplots(2, 2, figsize=(14, 9))
+
     for ax, (dataset, title) in zip(axes.flat, DATASETS.items()):
-        for color, df in zip(COLORS, series.values()):
-            df = df[df["dataset"] == dataset].sort_values("k")
-            ax.plot(df["k"], df[Y_COLUMN], marker="o", markersize=3, color=color)
-        value = threshold_for(Y_COLUMN)
+
+        # Plot each folder using its own line style.
+        for folder_info in groups.values():
+
+            df_group = folder_info["data"]
+            linestyle = folder_info["linestyle"]
+
+            for method, (_, color, marker) in METHODS.items():
+
+                df = df_group[
+                    (df_group["dataset"] == dataset)
+                    & (df_group["method"] == method)
+                ].copy()
+
+                if df.empty:
+                    continue
+
+                # Keep different l_variant/l_target configurations
+                # as separate curves, without changing the folder style.
+                config_columns = ["l_variant", "l_target"]
+
+                if all(col in df.columns for col in config_columns):
+                    configurations = df.groupby(
+                        config_columns, dropna=False
+                    )
+                else:
+                    configurations = [(None, df)]
+
+                for _, config_df in configurations:
+
+                    config_df = config_df.sort_values("k")
+
+                    ax.plot(
+                        config_df["k"],
+                        config_df[Y_COLUMN],
+                        color=color,
+                        linestyle=linestyle,
+                        marker=marker,
+                        markersize=3,
+                        linewidth=1.5,
+                    )
+
+        # Horizontal theoretical threshold.
+        value = threshold_for(Y_COLUMN, dataset)
+
         if value is not None:
-            ax.axhline(value, color="black", linestyle="--", linewidth=1)
+            ax.axhline(
+                value,
+                color="black",
+                linestyle=":",
+                linewidth=1.2,
+            )
+
         ax.set_ylabel(LABELS[Y_COLUMN])
+
         if conversion is not None:
-            # same curve read in the other scale: the ticks of this axis are not evenly spaced
             forward, inverse, label = conversion
-            ax.secondary_yaxis("right", functions=(forward, inverse)).set_ylabel(label)
+
+            ax.secondary_yaxis(
+                "right",
+                functions=(forward, inverse)
+            ).set_ylabel(label)
+
         ax.set_title(title)
         ax.set_xlabel("k")
         ax.grid(alpha=0.3)
 
-    handles = [Line2D([], [], color=c, label=name) for c, name in zip(COLORS, series)]
-    handles.append(Line2D([], [], color="black", linestyle="--", linewidth=1,
-                          label=f"Theoretical entropy l = {THRESHOLD}"))
-    fig.legend(handles=handles, loc="lower center", ncol=min(len(handles), 4))
-    fig.tight_layout(rect=(0, 0.07, 1, 1))
-    fig.savefig(OUTPUT, dpi=150)
-    print(f"Saved {OUTPUT}")
+    # -------------------------- LEGEND --------------------------
+
+    # First: method colors.
+    method_handles = [
+        Line2D(
+            [],
+            [],
+            color=color,
+            marker=marker,
+            linestyle="-",
+            markersize=4,
+            linewidth=1.5,
+            label=label,
+        )
+        for label, color, marker in METHODS.values()
+    ]
+
+    # Second: diversity model / folder line styles.
+    style_handles = [
+        Line2D(
+            [],
+            [],
+            color="gray",
+            linestyle=linestyle,
+            linewidth=1.8,
+            label=label,
+        )
+        for label, linestyle in FOLDERS.values()
+    ]
+
+    # Third: theoretical threshold.
+    threshold_handle = Line2D(
+        [],
+        [],
+        color="black",
+        linestyle=":",
+        linewidth=1.2,
+        label="Theoretical threshold",
+    )
+
+    handles = (
+        method_handles
+        + style_handles
+        + [threshold_handle]
+    )
+
+    fig.legend(
+        handles=handles,
+        loc="lower center",
+        ncol=3,
+        frameon=True,
+    )
+
+    fig.tight_layout(rect=(0, 0.10, 1, 1))
+
+    fig.savefig(OUTPUT, dpi=150, bbox_inches="tight")
+
+    print(f"\nSaved {OUTPUT}")
 
 
 if __name__ == "__main__":
     main()
+

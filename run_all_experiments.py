@@ -20,7 +20,7 @@ from pathlib import Path
 DATASETS = ['adult', 'cahousing', 'cmc', 'mgm']
 CLASSIFIERS = ['knn', 'rf', 'svm', 'xgb']
 # METHODS = ['mondrian', 'tdg', 'cb', 'ola', 'mdav', 'datafly', 'incognito', 'arx_sample', 'arx_optimal', 'arx_bottom_up']
-METHODS = ['mondrian']
+METHODS = ['incognito', 'arx_sample']
 
 START_K = 2
 STOP_K = {"adult": 15000, "cahousing": 10000, "cmc": 735, "mgm": 415}
@@ -28,7 +28,6 @@ STEP_K = {"adult": 198, "cahousing": 132, "cmc": 10, "mgm": 6}
 
 STOP_K = {"adult": 102, "cahousing": 102, "cmc": 102, "mgm": 102}
 STEP_K = {"adult": 5, "cahousing": 5, "cmc": 5, "mgm": 5}
-
 
 CB_ALG = 'kmember'
 
@@ -42,14 +41,14 @@ OLA_STEP_S = 1
 OLA_METRIC = 'gweight'
 
 # Mondrian: k-anonymity only (None, None) or also l-diversity (l, 'distinct' or 'entropy') and/or t-closeness (t, 0-1).
-MONDRIAN_L_DIVERSITY = 2
-MONDRIAN_L_VARIANT = 'distinct'
+MONDRIAN_L_DIVERSITY = {"adult": 1.3, "cahousing": 1.75, "cmc": 2.2, "mgm": 1.6}
+MONDRIAN_L_VARIANT = 'entropy'
 MONDRIAN_T_CLOSENESS = None
 
 # Incognito: k-anonymity only (None, None), Incognito_L (l, 'distinct', 'entropy' or 'recursive') or Incognito_T (t, 0-1).
 # Use only one of INCOGNITO_L_DIVERSITY and INCOGNITO_T_CLOSENESS.
-INCOGNITO_L_DIVERSITY = 2
-INCOGNITO_L_VARIANT = 'distinct'  # 'distinct', 'entropy' or 'recursive'
+INCOGNITO_L_DIVERSITY = {"adult": None, "cahousing": None, "cmc": None, "mgm": None}
+INCOGNITO_L_VARIANT = 'entropy'  # 'distinct', 'entropy' or 'recursive'
 INCOGNITO_C = 3.0  # only for the recursive variant
 INCOGNITO_T_CLOSENESS = None
 
@@ -72,8 +71,8 @@ def build_command(dataset, classifier, method):
     if method == 'cb':
         cmd += ['--cb-alg', CB_ALG]
     elif method == 'mondrian':
-        if MONDRIAN_L_DIVERSITY is not None:
-            cmd += ['--l-diversity', str(MONDRIAN_L_DIVERSITY), '--l-variant', MONDRIAN_L_VARIANT]
+        if MONDRIAN_L_DIVERSITY[dataset] is not None:
+            cmd += ['--l-diversity', str(MONDRIAN_L_DIVERSITY[dataset]), '--l-variant', MONDRIAN_L_VARIANT]
         if MONDRIAN_T_CLOSENESS is not None:
             cmd += ['--t-closeness', str(MONDRIAN_T_CLOSENESS)]
     elif method == 'ola':
@@ -88,12 +87,10 @@ def build_command(dataset, classifier, method):
             '--start-s', str(ARX_START_S),
             '--stop-s', str(ARX_STOP_S),
             '--step-s', str(ARX_STEP_S),
-            '--l-diversity', '2',
-            '--l-variant', 'distinct',
         ]
     elif method == 'incognito':
-        if INCOGNITO_L_DIVERSITY is not None:
-            cmd += ['--l-diversity', str(INCOGNITO_L_DIVERSITY), '--l-variant', INCOGNITO_L_VARIANT]
+        if INCOGNITO_L_DIVERSITY[dataset] is not None:
+            cmd += ['--l-diversity', str(INCOGNITO_L_DIVERSITY[dataset]), '--l-variant', INCOGNITO_L_VARIANT]
             if INCOGNITO_L_VARIANT == 'recursive':
                 cmd += ['--c', str(INCOGNITO_C)]
         if INCOGNITO_T_CLOSENESS is not None:

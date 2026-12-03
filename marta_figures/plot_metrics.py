@@ -14,16 +14,28 @@ from matplotlib.lines import Line2D
 import math
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "results_mondrian"
-RESULTS_L = ROOT / "results"
+RESULTS = ROOT / "results_k-anonymity"
+RESULTS_ENTROPY = ROOT / "results_entropy"
+RESULTS_L = ROOT / "results_l-diversity"
 OUT_DIR = Path(__file__).resolve().parent
 
 DATASETS = {"adult": "ADULT", "cahousing": "CAHOUSING", "cmc": "CMC", "mgm": "MGM"}
 CLASSIFIERS = {"rf": "RF", "xgb": "XGBoost", "knn": "k-NN", "svm": "SVM"}
 
-ANONYMIZERS = {"mondrian": "Mondrian", "mondrian_l": "Mondrian 2-diversity", "incognito_l": "Incognito 2-diversity", "arx_sample_l": "ARX optimal 2-diversity"}
-COLORS = {"mondrian": "tab:red", "arx_sample_l": "tab:green", "incognito_l": "tab:purple", "mondrian_l": "tab:brown"}
-#
+# anonymizer (folder name) -> (legend label, color); the color is the same for every variant
+ANONYMIZERS = {
+    "mondrian": ("Mondrian", "tab:red"),
+    "incognito": ("Incognito", "tab:purple"),
+    "arx_sample": ("ARX optimal", "tab:green"),
+}
+# variant -> (legend label, results folder, line style)
+VARIANTS = {
+    "k": ("k-anonymity", RESULTS, ":"),
+    "l": ("l-diversity", RESULTS_L, "-"),
+    "ent": ("entropy l-diversity", RESULTS_ENTROPY, "--"),
+}
+SERIES = [(a, v) for a in ANONYMIZERS for v in VARIANTS]
+
 METRICS = {
     "accuracy": ("accuracy", "accuracy", "Accuracy (%)", (0, 100)),
     "precision": ("precision", "precision", "Precision", (0, 1)),
@@ -47,27 +59,9 @@ N = {
 }
 
 
-def load_table(dataset, anonymizer, classifier):
-    if anonymizer == "arx_sample":
-        folder = RESULTS / dataset / anonymizer / classifier
-        files = sorted(folder.glob(f"{dataset}_arx_sample_{classifier}_k_*.csv"))
-    elif anonymizer == "arx_sample_l":
-        folder = RESULTS_L / dataset / "arx_sample" / classifier
-        files = sorted(folder.glob(f"{dataset}_arx_sample_{classifier}_k_*.csv"))
-    elif anonymizer == "mondrian":
-        folder = RESULTS / dataset / anonymizer / classifier
-        files = sorted(folder.glob(f"{dataset}_mondrian_{classifier}_k_*.csv"))
-    elif anonymizer == "mondrian_l":
-        folder = RESULTS_L / dataset / "mondrian" / classifier
-        files = sorted(folder.glob(f"{dataset}_mondrian_{classifier}_k_*.csv"))
-    elif anonymizer == "incognito":
-        folder = RESULTS / dataset / anonymizer / classifier
-        files = sorted(folder.glob(f"{dataset}_incognito_{classifier}_k_*.csv"))
-    elif anonymizer == "incognito_l":
-        folder = RESULTS_L / dataset / "incognito" / classifier
-        files = sorted(folder.glob(f"{dataset}_incognito_{classifier}_k_*.csv"))
-    else:
-        folder = RESULTS / dataset / anonymizer / classifier
+def load_table(dataset, anonymizer, variant, classifier):
+    folder = VARIANTS[variant][1] / dataset / anonymizer / classifier
+    files = sorted(folder.glob(f"{dataset}_{anonymizer}_{classifier}_k_*.csv"))
     if not files:
         raise FileNotFoundError(f"No hay tabla en {folder}")
     df = pd.read_csv(files[0])
@@ -78,9 +72,9 @@ def load_table(dataset, anonymizer, classifier):
 def main():
     baseline = pd.read_csv(RESULTS_L / "original_baseline_summary.csv")
     tables = {
-        (d, a, c): load_table(d, a, c)
+        (d, a, v, c): load_table(d, a, v, c)
         for d in DATASETS
-        for a in ANONYMIZERS
+        for a, v in SERIES
         for c in CLASSIFIERS
     }
 
@@ -90,15 +84,16 @@ def main():
             for j, (d, d_label) in enumerate(DATASETS.items()):
 
                 ax = axes[i, j]
-                for a in ANONYMIZERS:
-                    df = tables[(d, a, c)]
-                    ax.plot(df["k"], df[col], color=COLORS[a], linewidth=1.5)
+                for a, v in SERIES:
+                    df = tables[(d, a, v, c)]
+                    ax.plot(df["k"], df[col], color=ANONYMIZERS[a][1],
+                            linestyle=VARIANTS[v][2], linewidth=1.5)
 
                 base = baseline[(baseline["dataset"] == d) & (baseline["classifier"] == c)]
                 zero = base.loc[base["predictor"] == "zero_rule_baseline", base_col].iloc[0]
                 orig = base.loc[base["predictor"] == "original_data", base_col].iloc[0]
                 ax.axhline(zero, color="black", linestyle=":", linewidth=1.5)
-                ax.axhline(orig, color="gray", linestyle="--", linewidth=1.5)
+                ax.axhline(orig, color="gray", linestyle="-.", linewidth=1.5)
 
                 ax.set_xlim(START_K, STOP_K[d])
                 ax.set_ylim(*ylim)
@@ -128,12 +123,16 @@ def main():
                     ax.set_ylabel(title)
 
         handles = [
-            Line2D([0], [0], color=COLORS[a], linewidth=2, label=label)
-            for a, label in ANONYMIZERS.items()
+            Line2D([0], [0], color=color, linewidth=2, label=label)
+            for label, color in ANONYMIZERS.values()
+        ]
+        handles += [
+            Line2D([0], [0], color="gray", linestyle=style, linewidth=2, label=label)
+            for label, _, style in VARIANTS.values()
         ]
         handles += [
             Line2D([0], [0], color="black", linestyle=":", linewidth=2, label="Zero-Rule baseline"),
-            Line2D([0], [0], color="gray", linestyle="--", linewidth=2, label="Non-Anonymized baseline"),
+            Line2D([0], [0], color="gray", linestyle="-.", linewidth=2, label="Non-Anonymized baseline"),
         ]
         fig.legend(handles=handles, loc="lower center", ncol=len(handles), fontsize=13, frameon=False)
         fig.suptitle(f"{title} vs k", fontsize=18)
