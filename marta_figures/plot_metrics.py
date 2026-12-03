@@ -14,21 +14,16 @@ from matplotlib.lines import Line2D
 import math
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "results_k-anon"
-RESULTS_L = ROOT / "results_l-diver"
+RESULTS = ROOT / "results_mondrian"
+RESULTS_L = ROOT / "results"
 OUT_DIR = Path(__file__).resolve().parent
 
 DATASETS = {"adult": "ADULT", "cahousing": "CAHOUSING", "cmc": "CMC", "mgm": "MGM"}
 CLASSIFIERS = {"rf": "RF", "xgb": "XGBoost", "knn": "k-NN", "svm": "SVM"}
-ANONYMIZERS = {"mondrian": "Mondrian", "ola": "OLA", "tdg": "TDG", "cb": "CB", "arx_sample": "ARX genetic", "arx_optimal": "ARX Flash", "arx_bottom_up": "ARX Lightning", "incognito": "Incoognito"}
-COLORS = {"mondrian": "tab:red", "ola": "tab:orange", "tdg": "tab:green", "cb": "tab:blue", "arx_sample": "tab:purple", "arx_optimal": "tab:brown", "arx_bottom_up": "tab:pink", "incognito": "tab:gray"}
-ANONYMIZERS = {"arx_sample": "ARX genetic", "mdav": "MDAV", "mondrian": "Mondrian", "ola": "OLA", "datafly": "Datafly", "incognito": "Incoognito"}
-COLORS = {"arx_sample": "tab:purple", "mdav": "tab:gray", "mondrian": "tab:red", "ola": "tab:orange", "datafly": "tab:blue", "incognito": "tab:green"}
 
-
-ANONYMIZERS = {"mondrian": "Mondrian", "arx_sample": "ARX optimal l-diversity (l=2)", "arx_optimal": "ARX optimal"}
-COLORS = {"mondrian": "tab:red", "arx_sample": "tab:blue", "arx_optimal": "tab:green"}
-# metrica en la tabla de resultados, columna en el baseline, titulo, limite eje y
+ANONYMIZERS = {"mondrian": "Mondrian", "mondrian_l": "Mondrian 2-diversity", "incognito_l": "Incognito 2-diversity", "arx_sample_l": "ARX optimal 2-diversity"}
+COLORS = {"mondrian": "tab:red", "arx_sample_l": "tab:green", "incognito_l": "tab:purple", "mondrian_l": "tab:brown"}
+#
 METRICS = {
     "accuracy": ("accuracy", "accuracy", "Accuracy (%)", (0, 100)),
     "precision": ("precision", "precision", "Precision", (0, 1)),
@@ -54,15 +49,25 @@ N = {
 
 def load_table(dataset, anonymizer, classifier):
     if anonymizer == "arx_sample":
-        folder = RESULTS_L / dataset / anonymizer / classifier
-        files = sorted(folder.glob(f"{dataset}_{anonymizer}_{classifier}_k_*.csv"))
-    elif anonymizer == "arx_optimal":
-        folder = RESULTS / dataset / "arx_sample" / classifier
+        folder = RESULTS / dataset / anonymizer / classifier
         files = sorted(folder.glob(f"{dataset}_arx_sample_{classifier}_k_*.csv"))
+    elif anonymizer == "arx_sample_l":
+        folder = RESULTS_L / dataset / "arx_sample" / classifier
+        files = sorted(folder.glob(f"{dataset}_arx_sample_{classifier}_k_*.csv"))
+    elif anonymizer == "mondrian":
+        folder = RESULTS / dataset / anonymizer / classifier
+        files = sorted(folder.glob(f"{dataset}_mondrian_{classifier}_k_*.csv"))
+    elif anonymizer == "mondrian_l":
+        folder = RESULTS_L / dataset / "mondrian" / classifier
+        files = sorted(folder.glob(f"{dataset}_mondrian_{classifier}_k_*.csv"))
+    elif anonymizer == "incognito":
+        folder = RESULTS / dataset / anonymizer / classifier
+        files = sorted(folder.glob(f"{dataset}_incognito_{classifier}_k_*.csv"))
+    elif anonymizer == "incognito_l":
+        folder = RESULTS_L / dataset / "incognito" / classifier
+        files = sorted(folder.glob(f"{dataset}_incognito_{classifier}_k_*.csv"))
     else:
         folder = RESULTS / dataset / anonymizer / classifier
-        files = sorted(folder.glob(f"{dataset}_{anonymizer}_{classifier}_k_*.csv"))
-    
     if not files:
         raise FileNotFoundError(f"No hay tabla en {folder}")
     df = pd.read_csv(files[0])
@@ -71,7 +76,7 @@ def load_table(dataset, anonymizer, classifier):
 
 
 def main():
-    baseline = pd.read_csv(RESULTS / "original_baseline_summary.csv")
+    baseline = pd.read_csv(RESULTS_L / "original_baseline_summary.csv")
     tables = {
         (d, a, c): load_table(d, a, c)
         for d in DATASETS

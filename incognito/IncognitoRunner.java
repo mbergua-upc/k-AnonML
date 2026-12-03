@@ -13,7 +13,8 @@ import anonymizer.Configuration;
  * generalization hierarchies and the sensitive attribute), anonymizes the input and writes
  * the result to the output file of the configuration.
  *
- * Incognito_L and Incognito_T only check l-diversity and t-closeness. As in the rest of the
+ * Incognito_L and Incognito_T only check l-diversity (distinct with variant="distinct", entropy
+ * with c <= 0, recursive otherwise) and t-closeness. As in the rest of the
  * experiments, k-anonymity is always required, so for those methods a table must satisfy
  * k-anonymity and the l-diversity (or t-closeness) requirement.
  *

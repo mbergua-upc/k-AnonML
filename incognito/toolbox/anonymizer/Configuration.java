@@ -140,6 +140,9 @@ public class Configuration {
 	/**c of recursive (c,l)-diversity (not needed for entropy l-diversity*/
 	public double c = 0.2;
 	
+	/**true for distinct l-diversity (attribute variant="distinct"), instead of entropy or recursive l-diversity */
+	public boolean distinctL = false;
+	
 	/**t of t-closeness */
 	public double t = 0.2;
 	
@@ -246,6 +249,8 @@ public class Configuration {
             	this.l = Double.parseDouble(atts.item(j).getNodeValue());
             } else if(attName.compareToIgnoreCase("c") == 0) {
             	this.c = Double.parseDouble(atts.item(j).getNodeValue());
+            } else if(attName.compareToIgnoreCase("variant") == 0) {
+            	this.distinctL = atts.item(j).getNodeValue().compareToIgnoreCase("distinct") == 0;
             } else if(attName.compareToIgnoreCase("t") == 0) {
             	this.t = Double.parseDouble(atts.item(j).getNodeValue());
             } else if(attName.compareToIgnoreCase("method") == 0) {

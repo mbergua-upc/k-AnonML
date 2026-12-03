@@ -53,7 +53,9 @@ public class Incognito_L extends Anonymizer {
 		} else if(conf.l <= 1) {
 			throw new Exception("Incognito: Setting 0 < l <= 1 does not make sense!!");
 		}
-		if(conf.c <= 0) {
+		if(conf.distinctL) {
+			System.out.println("Using distinct l-diversity as the privacy definition.");
+		} else if(conf.c <= 0) {
 			System.out.println("Parameter c was not set, therefore using Entropy l-diversity" +
 					" as the privacy definition.");
 		}
@@ -197,7 +199,9 @@ public class Incognito_L extends Anonymizer {
 	 * @throws Exception
 	 */
 	public boolean satisfiesPrivacyDef(AnonRecordTable table) throws Exception{
-		if(conf.c <= 0) {
+		if(conf.distinctL) {
+			return table.checkDistinctLDiversityRequirement(conf.l, conf.sensitiveAtts[0].index);
+		} else if(conf.c <= 0) {
 			return table.checkLDiversityRequirement(conf.l, conf.sensitiveAtts[0].index);
 		} else {
 			return table.checkLDiversityRequirement(conf.l, conf.c, conf.sensitiveAtts[0].index);

@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
 
 """
-Basic implementation of the Mondrian algorithm for k-anonymity.
+Basic implementation of the Mondrian algorithm for k-anonymity, optionally with
+l-diversity (distinct or entropy) and t-closeness (equal distance).
 
 Mondrian is a multidimensional top-down anonymization algorithm. It starts
 with a single partition containing all records and recursively splits it,
-provided that each resulting subpartition contains at least k records.
+provided that each resulting subpartition contains at least k records (and
+satisfies l-diversity and t-closeness, when they are requested).
 
 Algorithm overview:
   1. At each step, it selects the quasi-identifier (QI) with the largest
@@ -15,16 +17,26 @@ Algorithm overview:
        - Numerical attributes: using the median of their values.
        - Categorical attributes: according to their generalization tree
          (hierarchy).
-  3. If no split produces two partitions containing at least k records,
-     the QI is marked as non-divisible. When no further QIs can be split,
-     the partition becomes a final group.
+  3. If no split produces partitions that satisfy the privacy models (at
+     least k records and, if requested, l-diversity and t-closeness), the QI
+     is marked as non-divisible. When no further QIs can be split, the
+     partition becomes a final group.
   4. All records within a final group are generalized to the same value
-     (range or hierarchy node), ensuring that each group contains at least
-     k records.
+     (range or hierarchy node), ensuring that each group satisfies the
+     privacy models.
 
-The main function is `mondrian(att_trees, data, k, QI_num, SA_num)`,
-which returns a tuple containing the anonymized data and a pair with the
-NCP (in %) and execution time.
+Privacy models (see `is_valid`):
+  - l-diversity 'distinct': at least l different sensitive values per group.
+  - l-diversity 'entropy': entropy of the sensitive values of the group >= ln(l).
+  - t-closeness: equal distance (variational distance, 0.5 * sum |p_i - q_i|)
+    between the sensitive value distribution of the group and the one of the
+    whole table <= t.
+Records are never suppressed, so if the whole table does not satisfy the
+models a ValueError is raised.
+
+The main function is `mondrian(att_trees, data, k, QI_num, SA_num, l, l_variant,
+t, sensitive_pos)`, which returns a tuple containing the anonymized data and a
+pair with the NCP (in %) and execution time.
 
 The anonymized data is represented as a list of lists, containing the
 generalized QIs followed by the remaining (sensitive) attributes, which
@@ -35,8 +47,10 @@ The algorithm maintains its state through module-level global variables
 """
 
 
+import math
 import pdb
 import time
+from collections import Counter
 from functools import cmp_to_key
 
 from basic_mondrian.models.numrange import NumRange
@@ -46,10 +60,17 @@ __DEBUG = False
 QI_LEN = 8
 SA_INDEX = []
 GL_K = 0
+GL_L = None  # l of l-diversity (None = not required)
+GL_L_VARIANT = 'distinct'
+GL_T = None  # t of t-closeness (None = not required)
+SA_POS = None  # position of the sensitive attribute in the rows
+GLOBAL_DIST = {}  # distribution of the sensitive attribute in the whole table
 RESULT = []
 ATT_TREES = []
 QI_RANGE = []
 IS_CAT = []
+
+EPSILON = 1e-9  # tolerance of the floating point comparisons of the privacy models
 
 
 class Partition(object):
@@ -77,6 +98,32 @@ class Partition(object):
         return the number of records in partition
         """
         return len(self.member)
+
+
+def is_valid(members):
+    """
+    Check that a group of records satisfies k-anonymity and, if requested,
+    l-diversity and t-closeness.
+    """
+    size = len(members)
+    if size < GL_K:
+        return False
+    if GL_L is None and GL_T is None:
+        return True
+    counts = Counter(record[SA_POS] for record in members)
+    if GL_L is not None:
+        if GL_L_VARIANT == 'distinct':
+            if len(counts) < GL_L:
+                return False
+        else:
+            entropy = -sum(c / size * math.log(c / size) for c in counts.values())
+            if entropy < math.log(GL_L) - EPSILON:
+                return False
+    if GL_T is not None:
+        distance = 0.5 * sum(abs(counts.get(value, 0) / size - p) for value, p in GLOBAL_DIST.items())
+        if distance > GL_T + EPSILON:
+            return False
+    return True
 
 
 def get_normalized_width(partition, index):
@@ -216,6 +263,10 @@ def split_numerical(partition, dim, pwidth, pmiddle):
         else:
             # rhs = (mean, high]
             rhs.append(temp)
+    # the median split does not ensure the size of the sides, so l-diversity and t-closeness
+    # (and k) are only checked when they are requested, to keep the k-anonymity behaviour
+    if (GL_L is not None or GL_T is not None) and not (is_valid(lhs) and is_valid(rhs)):
+        return []
     lwidth = pwidth[:]
     rwidth = pwidth[:]
     lwidth[dim] = (pwidth[dim][0], middle_pos)
@@ -254,7 +305,7 @@ def split_categorical(partition, dim, pwidth, pmiddle):
     for index, sub_group in enumerate(sub_groups):
         if len(sub_group) == 0:
             continue
-        if len(sub_group) < GL_K:
+        if not is_valid(sub_group):
             flag = False
             break
     if flag:
@@ -305,7 +356,7 @@ def anonymize(partition):
 
 def check_splitable(partition):
     """
-    Check if the partition can be further splited while satisfying k-anonymity.
+    Check if the partition can be further splited while satisfying the privacy models.
     """
     temp = sum(partition.allow)
     if temp == 0:
@@ -313,33 +364,53 @@ def check_splitable(partition):
     return True
 
 
-def init(att_trees, data, k, QI_num, SA_num):
+def init(att_trees, data, k, QI_num, SA_num, l=None, l_variant='distinct', t=None, sensitive_pos=None):
     """
     reset all global variables
     """
-    global GL_K, RESULT, QI_LEN, ATT_TREES, QI_RANGE, IS_CAT, SA_INDEX
+    global GL_K, GL_L, GL_L_VARIANT, GL_T, SA_POS, GLOBAL_DIST
+    global RESULT, QI_LEN, ATT_TREES, QI_RANGE, IS_CAT, SA_INDEX
     ATT_TREES = att_trees
-    for t in att_trees:
-        if isinstance(t, NumRange):
+    for tree in att_trees:
+        if isinstance(tree, NumRange):
             IS_CAT.append(False)
         else:
             IS_CAT.append(True)
     QI_LEN = QI_num
     SA_INDEX = SA_num
     GL_K = k
+    GL_L = l
+    GL_L_VARIANT = l_variant
+    GL_T = t
+    SA_POS = sensitive_pos
+    GLOBAL_DIST = {}
+    if l is not None or t is not None:
+        if sensitive_pos is None:
+            raise ValueError("l-diversity / t-closeness need the position of the sensitive attribute")
+        if l is not None and (l <= 1 or l_variant not in ('distinct', 'entropy')):
+            raise ValueError(f"l-diversity needs l > 1 and the variant 'distinct' or 'entropy' (l={l}, variant={l_variant})")
+        if t is not None and not 0 < t <= 1:
+            raise ValueError("t-closeness needs 0 < t <= 1")
+        counts = Counter(record[sensitive_pos] for record in data)
+        GLOBAL_DIST = {value: count / len(data) for value, count in counts.items()}
     RESULT = []
     QI_RANGE = []
 
 
-def mondrian(att_trees, data, k, QI_num, SA_num):
+def mondrian(att_trees, data, k, QI_num, SA_num, l=None, l_variant='distinct', t=None, sensitive_pos=None):
     """
-    basic Mondrian for k-anonymity.
+    basic Mondrian for k-anonymity, optionally with l-diversity ('distinct' or 'entropy')
+    and t-closeness. `sensitive_pos` is the position of the sensitive attribute in the rows
+    (the QI come first). If the whole table does not satisfy the models a ValueError is raised.
     This fuction support both numeric values and categoric values.
     For numeric values, each iterator is a mean split.
     For categoric values, each iterator is a split on GH.
     The final result is returned in 2-dimensional list.
     """
-    init(att_trees, data, k, QI_num, SA_num)
+    init(att_trees, data, k, QI_num, SA_num, l, l_variant, t, sensitive_pos)
+    if not is_valid(data):
+        raise ValueError(f"The whole table does not satisfy k={k}, l-diversity (l={l}, {l_variant}) "
+                         f"and t-closeness (t={t}); Mondrian does not suppress records")
     result = []
     middle = []
     wtemp = []

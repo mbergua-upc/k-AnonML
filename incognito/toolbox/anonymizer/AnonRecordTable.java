@@ -196,6 +196,26 @@ public class AnonRecordTable {
 	}
 	
 	/**
+	 * Checks the distinct l-diversity privacy definition (every equivalence has at least l
+	 * different values of the sensitive attribute). For a single sensitive attribute, it is
+	 * equivalent to p-sensitive k-anonymity with p = l.
+	 * @param l Privacy parameter
+	 * @param sensIndex index of the sensitive attribute
+	 * @return True if distinct l-diverse (or empty), False otherwise
+	 * @throws SQLException
+	 */
+	public boolean checkDistinctLDiversityRequirement(double l, int sensIndex) throws SQLException {
+		String distinctCount = "COUNT(DISTINCT ATT_" + Integer.toString(sensIndex) + ")";
+		String select_SQL = "SELECT " + distinctCount + " FROM " + tableName
+			+ " GROUP BY EID ORDER BY " + distinctCount + " ASC";
+		QueryResult result = sqlwrapper.executeQuery(select_SQL);
+		if(result.hasNext()) {
+			return ((ResultSet) result.next()).getInt(1) >= l; //the smallest count comes first
+		}
+		return true; //no equivalences, therefore no records
+	}
+	
+	/**
 	 * Checks the entropy l-diversity privacy definition
 	 * @param l Privacy parameter
 	 * @param sensIndex index of the sensitive attribute

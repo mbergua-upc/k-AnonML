@@ -9,7 +9,7 @@ generalization algorithm: it traverses the lattice of the generalization levels 
 quasi-identifiers (QI) and, among the generalizations that satisfy the privacy models, it
 selects the one with the most equivalence classes. Records are never suppressed.
   - K: k-anonymity.
-  - L: k-anonymity and l-diversity, entropy l-diversity or recursive (c,l)-diversity.
+  - L: k-anonymity and distinct l-diversity, entropy l-diversity or recursive (c,l)-diversity.
   - T: k-anonymity and t-closeness (equal distance).
 
 The toolbox reads a configuration file in XML whose generalization hierarchies are intervals
@@ -125,7 +125,8 @@ def get_result_incognito(raw_data, header, k, gen_path, dataset, qi_index, versi
         version: K (k-anonymity), L (k-anonymity and l-diversity) or T (k-anonymity and t-closeness)
         sensitive: Name of the sensitive attribute (required by versions L and T)
         l_diversity: Desired l (> 1) of version L
-        l_variant: 'entropy' (entropy l-diversity) or 'recursive' (recursive (c,l)-diversity) for version L
+        l_variant: 'distinct' (distinct l-diversity, the same as p-sensitive k-anonymity with p = l),
+            'entropy' (entropy l-diversity) or 'recursive' (recursive (c,l)-diversity) for version L
         c: c of the recursive (c,l)-diversity
         t_closeness: Desired t (0-1) of version T
         timeout: Maximum time in seconds to wait for Incognito to finish (None = default timeout)
@@ -140,8 +141,8 @@ def get_result_incognito(raw_data, header, k, gen_path, dataset, qi_index, versi
         raise ValueError(f"l-diversity / t-closeness need a valid sensitive attribute, received: {sensitive}")
     if version == 'L' and (l_diversity is None or l_diversity <= 1):
         raise ValueError("l-diversity needs l > 1")
-    if version == 'L' and l_variant not in ('entropy', 'recursive'):
-        raise ValueError(f"Unknown l-diversity variant: {l_variant}. Available: entropy, recursive")
+    if version == 'L' and l_variant not in ('distinct', 'entropy', 'recursive'):
+        raise ValueError(f"Unknown l-diversity variant: {l_variant}. Available: distinct, entropy, recursive")
     if version == 'T' and (t_closeness is None or not 0 < t_closeness <= 1):
         raise ValueError("t-closeness needs 0 < t <= 1")
     timeout = timeout or TIMEOUT
@@ -179,7 +180,9 @@ def get_result_incognito(raw_data, header, k, gen_path, dataset, qi_index, versi
         root = ET.Element('config', method=METHODS[version], k=str(k))
         if version == 'L':
             root.set('l', str(l_diversity))
-            root.set('c', str(c) if l_variant == 'recursive' else '0')  # c <= 0: entropy l-diversity
+            if l_variant == 'distinct':
+                root.set('variant', 'distinct')
+            root.set('c', str(c) if l_variant == 'recursive' else '0')  # c <= 0: not recursive (entropy or distinct)
         elif version == 'T':
             root.set('t', str(t_closeness))
         ET.SubElement(root, 'input', filename=input_file, separator=',')

@@ -22,7 +22,8 @@ INPUTS:
     - Privacy parameters:
         * k-anonymity (range of k values)
         * Suppression rate (for OLA and ARX) (range of s values)
-        * l-diversity and t-closeness (optional, for ARX)
+        * l-diversity and t-closeness (optional, for Mondrian, Incognito and ARX;
+          Incognito accepts t-closeness or l-diversity, but not both)
     - Additional method-specific parameters, such as clustering algorithm,
       optimization metric and sensitive attribute.
 
@@ -70,7 +71,15 @@ USAGE:
         --verbose, -v                         increase verbosity (repeatable)
 
     METHOD (one of):
-        mondrian          Mondrian. No extra options.
+        mondrian          Mondrian (k-anonymity, without suppression). Options:
+                            --l-diversity FLOAT           also require l-diversity with this l (> 1)
+                            --l-variant {distinct,entropy}
+                                                          (default: distinct)
+                            --t-closeness FLOAT           also require t-closeness (equal distance), 0-1
+                            --sensitive NAME              sensitive attribute for l-diversity /
+                                                          t-closeness (default: target variable)
+                          l-diversity and t-closeness can be combined. Records are never
+                          suppressed, so an error is raised if the whole table does not satisfy them.
         tdg               Top-Down Greedy. No extra options.
         cb                Clustering-based. Options:
                             --cb-alg {knn,kmember,oka}    (default: knn)
@@ -101,8 +110,9 @@ USAGE:
         incognito         Incognito (full-domain generalization, no suppression). Without options
                           it is k-anonymity (Incognito_K). Options:
                             --l-diversity FLOAT           Incognito_L: k-anonymity and l-diversity with this l
-                            --l-variant {entropy,recursive}
-                                                          (default: entropy, distinct is not available)
+                            --l-variant {distinct,entropy,recursive}
+                                                          (default: entropy; distinct is the same as
+                                                          p-sensitive k-anonymity with p = l)
                             --c FLOAT                     c of the recursive (c,l)-diversity (default: 3.0)
                             --t-closeness FLOAT           Incognito_T: k-anonymity and t-closeness (0-1)
                             --sensitive NAME              (default: target variable)
@@ -112,6 +122,8 @@ USAGE:
         python baseline_with_repetitions.py --dataset adult --classifier knn --start-k 2 --stop-k 10 --step-k 2 mondrian
         python baseline_with_repetitions.py --dataset cmc --classifier rf --start-k 2 --stop-k 50 ola --start-s 3 --stop-s 5 --metric gweight
         python baseline_with_repetitions.py --dataset adult --classifier knn --start-k 2 --stop-k 10 --step-k 2 arx_optimal --start-s 0 --stop-s 0 --l-diversity 2 --l-variant distinct
+        python baseline_with_repetitions.py --dataset adult --classifier knn --start-k 2 --stop-k 10 --step-k 2 mondrian --l-diversity 2 --l-variant entropy --t-closeness 0.5
+        python baseline_with_repetitions.py --dataset adult --classifier knn --start-k 2 --stop-k 10 --step-k 2 incognito --l-diversity 2 --l-variant distinct
 """
 
 # Imports
@@ -170,6 +182,9 @@ def build_anon_params(args, dataset, anon_method, target_var):
     params = {'dataset': dataset, 'anon_method': str(anon_method)}
     if anon_method == AnonMethod.CB:
         params['cb_alg'] = args.cb_alg
+    elif anon_method == AnonMethod.MONDRIAN and (args.l_diversity is not None or args.t_closeness is not None):
+        params.update(sensitive=args.sensitive or target_var, l_diversity=args.l_diversity,
+                      l_variant=args.l_variant, t_closeness=args.t_closeness)
     elif anon_method == AnonMethod.OLA:
         params['metric'] = args.metric
     elif str(anon_method).startswith('arx'):
@@ -377,7 +392,12 @@ def main(args):
                     anon_data = None
                     start_time = time.perf_counter()
                     if anon_method == AnonMethod.MONDRIAN:
-                        anon_data = get_result_one(ATT_TREES, raw_data, k, path, QI_INDEX, SA_INDEX)
+                        anon_data = get_result_one(
+                            ATT_TREES, raw_data, k, path, QI_INDEX, SA_INDEX,
+                            sensitive_index=ATT_NAMES.index(args.sensitive or target_var),
+                            l_diversity=args.l_diversity, l_variant=args.l_variant,
+                            t_closeness=args.t_closeness
+                        )
                     elif anon_method == AnonMethod.TDG:
                         anon_data = tdg_get_result_one(ATT_TREES, raw_data, k, path, QI_INDEX, SA_INDEX)
                     elif anon_method == AnonMethod.CB:
@@ -543,6 +563,14 @@ if __name__ == "__main__":
     subparsers = parser.add_subparsers(dest='anon_method')
     subparsers.required = True
     parser_mon = subparsers.add_parser(AnonMethod.MONDRIAN.value, help='mondrian anonyization algorithm')
+    parser_mon.add_argument('--l-diversity', default=None, type=float,
+                            help='also require l-diversity with this l (> 1)')
+    parser_mon.add_argument('--l-variant', choices=['distinct', 'entropy'], default='distinct',
+                            help='l-diversity variant')
+    parser_mon.add_argument('--t-closeness', default=None, type=float,
+                            help='also require t-closeness (equal distance) with this t (0-1)')
+    parser_mon.add_argument('--sensitive', default=None,
+                            help='sensitive attribute for l-diversity / t-closeness (default: target variable)')
 
     parser_ola = subparsers.add_parser(AnonMethod.OLA.value, help='ola anonyization algorithm')
 
@@ -580,8 +608,8 @@ if __name__ == "__main__":
     parser_incognito = subparsers.add_parser(AnonMethod.INCOGNITO.value, help='incognito anonymization algorithm')
     parser_incognito.add_argument('--l-diversity', default=None, type=float,
                                   help='use Incognito_L: k-anonymity and l-diversity with this l (> 1)')
-    parser_incognito.add_argument('--l-variant', choices=['entropy', 'recursive'], default='entropy',
-                                  help='l-diversity variant (distinct l-diversity is not available in Incognito)')
+    parser_incognito.add_argument('--l-variant', choices=['distinct', 'entropy', 'recursive'], default='entropy',
+                                  help='l-diversity variant (distinct is the same as p-sensitive k-anonymity with p = l)')
     parser_incognito.add_argument('--c', default=3.0, type=float, help='c of the recursive (c,l)-diversity')
     parser_incognito.add_argument('--t-closeness', default=None, type=float,
                                   help='use Incognito_T: k-anonymity and t-closeness with this t (0-1)')

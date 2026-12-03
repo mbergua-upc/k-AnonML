@@ -6,7 +6,8 @@ Runs baseline_with_repetitions.py for every combination of dataset, classifier
 and anonymization method defined below.
     - Datasets: adult, cahousing, cmc, mgm
     - Classifiers: knn, rf, svm, xgb
-    - Anonymization methods: mondrian, tdg, cb (Default: knn), ola (Default: suppresion 3%, gweight), mdav, datafly,
+    - Anonymization methods: mondrian (k-anonymity, optionally l-diversity and t-closeness), tdg, cb (Default: knn),
+      ola (Default: suppresion 3%, gweight), mdav, datafly,
       incognito (k-anonymity, optionally l-diversity or t-closeness) and the arx_* methods
 """
 
@@ -19,7 +20,7 @@ from pathlib import Path
 DATASETS = ['adult', 'cahousing', 'cmc', 'mgm']
 CLASSIFIERS = ['knn', 'rf', 'svm', 'xgb']
 # METHODS = ['mondrian', 'tdg', 'cb', 'ola', 'mdav', 'datafly', 'incognito', 'arx_sample', 'arx_optimal', 'arx_bottom_up']
-METHODS = ['arx_sample']
+METHODS = ['mondrian']
 
 START_K = 2
 STOP_K = {"adult": 15000, "cahousing": 10000, "cmc": 735, "mgm": 415}
@@ -40,10 +41,15 @@ OLA_STOP_S = 3
 OLA_STEP_S = 1
 OLA_METRIC = 'gweight'
 
-# Incognito: k-anonymity only (None, None), Incognito_L (l, 'entropy' or 'recursive') or Incognito_T (t, 0-1).
+# Mondrian: k-anonymity only (None, None) or also l-diversity (l, 'distinct' or 'entropy') and/or t-closeness (t, 0-1).
+MONDRIAN_L_DIVERSITY = 2
+MONDRIAN_L_VARIANT = 'distinct'
+MONDRIAN_T_CLOSENESS = None
+
+# Incognito: k-anonymity only (None, None), Incognito_L (l, 'distinct', 'entropy' or 'recursive') or Incognito_T (t, 0-1).
 # Use only one of INCOGNITO_L_DIVERSITY and INCOGNITO_T_CLOSENESS.
-INCOGNITO_L_DIVERSITY = None
-INCOGNITO_L_VARIANT = 'entropy'
+INCOGNITO_L_DIVERSITY = 2
+INCOGNITO_L_VARIANT = 'distinct'  # 'distinct', 'entropy' or 'recursive'
 INCOGNITO_C = 3.0  # only for the recursive variant
 INCOGNITO_T_CLOSENESS = None
 
@@ -65,6 +71,11 @@ def build_command(dataset, classifier, method):
     ]
     if method == 'cb':
         cmd += ['--cb-alg', CB_ALG]
+    elif method == 'mondrian':
+        if MONDRIAN_L_DIVERSITY is not None:
+            cmd += ['--l-diversity', str(MONDRIAN_L_DIVERSITY), '--l-variant', MONDRIAN_L_VARIANT]
+        if MONDRIAN_T_CLOSENESS is not None:
+            cmd += ['--t-closeness', str(MONDRIAN_T_CLOSENESS)]
     elif method == 'ola':
         cmd += [
             '--start-s', str(OLA_START_S),
