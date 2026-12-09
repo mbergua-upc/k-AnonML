@@ -17,30 +17,28 @@ import sys
 from itertools import product
 from pathlib import Path
 
-DATASETS = ['adult', 'cahousing', 'cmc', 'mgm']
+DATASETS = ['adult','cahousing', 'cmc', 'mgm']
 CLASSIFIERS = ['knn', 'rf', 'svm', 'xgb']
 # METHODS = ['mondrian', 'tdg', 'cb', 'ola', 'mdav', 'datafly', 'incognito', 'arx_sample', 'arx_optimal', 'arx_bottom_up']
-METHODS = ['arx_optimal', 'mondrian', 'incognito']
+METHODS = ['arx_optimal']
 
 START_K = 2
 STOP_K = {"adult": 15000, "cahousing": 10000, "cmc": 735, "mgm": 415}
 STEP_K = {"adult": 198, "cahousing": 132, "cmc": 10, "mgm": 6}
 
-#STOP_K = {"adult": 102, "cahousing": 102, "cmc": 102, "mgm": 102}
-#STEP_K = {"adult": 1, "cahousing": 5, "cmc": 5, "mgm": 5}
+STOP_K = {"adult": 102, "cahousing": 102, "cmc": 102, "mgm": 102}
+STEP_K = {"adult": 5, "cahousing": 5, "cmc": 5, "mgm": 5}
 
+# Clustering-based anonymization (CB) algorithm to use: 'knn', 'kmember' or 'kmeans'
 CB_ALG = 'kmember'
 
-ARX_START_S = 3
-ARX_STOP_S = 3
-ARX_STEP_S = 1
-
+# OLA parameters: start, stop and step for suppression percentage (s) and metric to use: 'aecs', 'gweight', 'prec' or 'dm'
 OLA_START_S = 3
 OLA_STOP_S = 3
 OLA_STEP_S = 1
 OLA_METRIC = 'gweight'
 
-# Mondrian: k-anonymity only (None, None) or also l-diversity (l, 'distinct' or 'entropy') and/or t-closeness (t, 0-1).
+# Mondrian: k-anonymity only (None) or also l-diversity (l, 'distinct' or 'entropy') and/or t-closeness (t, 0-1).
 MONDRIAN_L_DIVERSITY = {"adult": 2, "cahousing": 2, "cmc": 2, "mgm": 2}
 MONDRIAN_L_VARIANT = 'distinct'  # 'distinct' or 'entropy'
 MONDRIAN_T_CLOSENESS = None
@@ -51,6 +49,14 @@ INCOGNITO_L_DIVERSITY = {"adult": 2, "cahousing": 2, "cmc": 2, "mgm": 2}
 INCOGNITO_L_VARIANT = 'distinct'  # 'distinct', 'entropy' or 'recursive'
 INCOGNITO_C = 3.0  # only for the recursive variant
 INCOGNITO_T_CLOSENESS = None
+
+# ARX parameters: start, stop and step for suppression percentage (s), l-diversity (l, 'distinct' or 'entropy') and t-closeness (t, 0-1).
+ARX_START_S = 3
+ARX_STOP_S = 3
+ARX_STEP_S = 1
+ARX_L_DIVERSITY = {"adult": 1.3, "cahousing": 1.75, "cmc": 2.2, "mgm": 1.6}
+ARX_L_VARIANT = 'entropy'  # 'distinct' or 'entropy'
+ARX_T_CLOSENESS = None  # None or 0-1
 
 SCRIPT = Path(__file__).resolve().parent / 'baseline_with_repetitions.py'
 RESULTS_DIR = SCRIPT.parent / 'results'
@@ -87,8 +93,11 @@ def build_command(dataset, classifier, method):
             '--start-s', str(ARX_START_S),
             '--stop-s', str(ARX_STOP_S),
             '--step-s', str(ARX_STEP_S),
-            '--l-diversity', str(INCOGNITO_L_DIVERSITY[dataset]), '--l-variant', INCOGNITO_L_VARIANT
         ]
+        if ARX_L_DIVERSITY[dataset] is not None:
+            cmd += ['--l-diversity', str(ARX_L_DIVERSITY[dataset]), '--l-variant', ARX_L_VARIANT]   
+        if ARX_T_CLOSENESS is not None:
+            cmd += ['--t-closeness', str(ARX_T_CLOSENESS)]
     elif method == 'incognito':
         if INCOGNITO_L_DIVERSITY[dataset] is not None:
             cmd += ['--l-diversity', str(INCOGNITO_L_DIVERSITY[dataset]), '--l-variant', INCOGNITO_L_VARIANT]

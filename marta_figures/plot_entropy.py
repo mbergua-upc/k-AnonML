@@ -29,17 +29,20 @@ ROOT = Path(__file__).resolve().parent.parent
 # Folder -> (legend label, line style)
 FOLDERS = {
     "results_l-diversity": ("l-diversity (l=2)", "-"),
-    "results": ("Entropy l-diversity (l=threshold)", ":"),
+    "results_entropy": ("entropy l-diversity (l=threshold)", ":"),
 }
 
 # Method -> (legend label, color, marker)
 METHODS = {
-    "arx_sample": ("ARX", "tab:green", "o"),
+    "arx_sample": ("ARX genetic", "tab:pink", "o"),
+    "arx_optimal": ("ARX optimal", "tab:green", "o"),
     "incognito": ("Incognito", "tab:purple", "s"),
     "mondrian": ("Mondrian", "tab:red", "^"),
 }
 
 Y_COLUMN = "min_entropy_no_suppressed"
+
+K_VALUES = range(2, 103, 5)
 
 # Theoretical entropy l for each dataset
 THRESHOLD = {
@@ -48,6 +51,9 @@ THRESHOLD = {
     "cmc": 2.2,
     "mgm": 1.6,
 }
+
+# Theoretical threshold for each dataset (if needed)
+# THRESHOLD = {"adult": None, "cahousing": None, "cmc": None, "mgm": None}
 
 OUTPUT = Path(__file__).resolve().parent / "entropy_l.png"
 
@@ -84,7 +90,7 @@ SECONDARY_AXIS = {
 
 def threshold_for(column, dataset):
     """Theoretical threshold in the scale of the selected column."""
-    if column.startswith("min_entropy"):
+    if column.startswith("min_entropy") & (dataset in THRESHOLD) & (THRESHOLD[dataset] is not None):
         return math.log(THRESHOLD[dataset])
 
     if column.startswith("entropy_l"):
@@ -120,8 +126,8 @@ def load():
 
         df = df.dropna(subset=["k", Y_COLUMN])
 
-        # Keep only configured methods.
-        df = df[df["method"].isin(METHODS)]
+        # Keep only configured methods and k values.
+        df = df[df["method"].isin(METHODS) & df["k"].isin(K_VALUES)]
 
         if df.empty:
             print(f"WARNING: No valid data in {path}")

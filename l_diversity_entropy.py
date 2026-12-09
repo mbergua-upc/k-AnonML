@@ -39,7 +39,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_RESULTS_DIR = ROOT / 'results'
+DEFAULT_RESULTS_DIR = ROOT / 'results_entropy'
 DEFAULT_OUTPUT = DEFAULT_RESULTS_DIR / 'l_entropy.csv'
 # Quasi-identifier columns of every dataset (same as baseline_with_repetitions.py)
 QI_INDEX = {

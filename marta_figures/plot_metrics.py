@@ -14,10 +14,10 @@ import pandas as pd
 from matplotlib.lines import Line2D
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "results"
+RESULTS = ROOT / "marta_results"
 RESULTS_ENTROPY = ROOT / "results_entropy"
 RESULTS_L = ROOT / "results_l-diversity"
-RESULTS_K = ROOT / "results_k-anonymity_trends"
+RESULTS_K = ROOT / "results_k-anonymity"
 OUT_DIR = Path(__file__).resolve().parent
 
 DATASETS = {"adult": "ADULT", "cahousing": "CA Housing", "cmc": "CMC", "mgm": "MGM"}
@@ -26,20 +26,15 @@ CLASSIFIERS = {"rf": "RF", "xgb": "XGBoost", "knn": "k-NN", "svm": "SVM"}
 # anonymizer (folder name) -> (legend label, color); the color is the same for every variant
 ANONYMIZERS = {
     "mondrian": ("Mondrian", "tab:red"),
-    "arx_optimal": ("ARX optimal", "tab:green"),
     "arx_sample": ("ARX genetic", "tab:pink"),
+    "arx_optimal": ("ARX optimal", "tab:green"),
     "incognito": ("Incognito", "tab:purple"),
-    "mdav": ("MDAV", "tab:orange"),
-    "datafly": ("Datafly", "tab:blue"),
-    "ola": ("OLA", "tab:cyan"),
-    "tdg": ("TDG", "tab:brown")
-
 }
 # variant -> (legend label, results folder, line style)
 VARIANTS = {
     "k": ("k-anonymity", RESULTS_K, "-"),
-    # "l": ("l-diversity", RESULTS_L, "--"),
-    # "ent": ("entropy l-diversity", RESULTS_ENTROPY, ":"),
+    "l": ("l-diversity", RESULTS_L, "--"),
+    "ent": ("entropy l-diversity", RESULTS_ENTROPY, ":"),
 }
 SERIES = [(a, v) for a in ANONYMIZERS for v in VARIANTS]
 
@@ -55,8 +50,8 @@ STOP_K = {"adult": 15000, "cahousing": 10000, "cmc": 735, "mgm": 415}
 STEP_K = {"adult": 198, "cahousing": 132, "cmc": 10, "mgm": 6}
 
 
-#STOP_K = {"adult": 102, "cahousing": 102, "cmc": 102, "mgm": 102}
-#STEP_K = {"adult": 1, "cahousing": 1, "cmc": 5, "mgm": 5}
+STOP_K = {"adult": 102, "cahousing": 102, "cmc": 102, "mgm": 102}
+STEP_K = {"adult": 5, "cahousing": 5, "cmc": 5, "mgm": 5}
 
 # quasi-identifier columns (same as QI_INDEX in baseline_with_repetitions.py)
 QI = {
@@ -67,7 +62,7 @@ QI = {
 }
 
 # series (anonymizer, variant) used to count the equivalence classes of the secondary axis
-CLASS_SERIES = ("mdav", "k")
+CLASS_SERIES = ("mondrian", "k")
 # approximate number of k values labelled with their number of equivalence classes
 N_CLASS_TICKS = 10
 Y_MARGIN = 0.1
@@ -109,7 +104,9 @@ def load_table(dataset, anonymizer, variant, classifier):
     if not files:
         raise FileNotFoundError(f"No hay tabla en {folder}")
     df = pd.read_csv(files[0])
-    df["k"] = range(START_K, STOP_K[dataset] + 1, STEP_K[dataset])
+    k_values = range(START_K, STOP_K[dataset] + 1, STEP_K[dataset])
+    df = df.iloc[:len(k_values)].copy()
+    df["k"] = list(k_values[:len(df)])
     return df
 
 
