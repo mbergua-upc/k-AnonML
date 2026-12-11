@@ -234,7 +234,8 @@ def main(args):
     res_folder = os.path.join(args.results_dir, dataset, anon_method, classifier)
 
     # ML results path
-    output_path = os.path.join(res_folder, f'{dataset}_{os.path.basename(anon_method)}_{os.path.basename(classifier)}_k_{args.stop_k}.csv')
+    t_suffix = f'_t_{args.t_closeness}' if args.t_closeness is not None else ''
+    output_path = os.path.join(res_folder, f'{dataset}_{os.path.basename(anon_method)}_{os.path.basename(classifier)}_k_{args.stop_k}{t_suffix}.csv')
     # path for pickled numeric values
     numeric_folder = os.path.join(res_folder, 'numeric')
     # save ML features
