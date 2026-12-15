@@ -1,0 +1,716 @@
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.05\s_3\mgm_anonymized_102_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.05\s_3\mgm_anonymized_22_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.05\s_3\mgm_anonymized_2_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.05\s_3\mgm_anonymized_42_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.05\s_3\mgm_anonymized_62_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.05\s_3\mgm_anonymized_82_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.1\s_3\mgm_anonymized_102_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.1\s_3\mgm_anonymized_22_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.1\s_3\mgm_anonymized_2_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.1\s_3\mgm_anonymized_42_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.1\s_3\mgm_anonymized_62_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.1\s_3\mgm_anonymized_82_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.2\s_3\mgm_anonymized_102_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.2\s_3\mgm_anonymized_22_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 3
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=19, maximo=755, media=276.67
+Clases por tamano: 19: 1 (33.3%), 56: 1 (33.3%), 755: 1 (33.3%)
+Registros con todos los cuasiidentificadores '*': 19 (2.3%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/3 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.1641
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 755 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='3'
+    severity: '0': 379 (50.2%), '1': 376 (49.8%) | mayoria=50.2% | distancia global=0.0125
+  Clase 2: 56 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='2'
+    severity: '0': 38 (67.9%), '1': 18 (32.1%) | mayoria=67.9% | distancia global=0.1641
+  Clase 3: 19 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 10 (52.6%), '1': 9 (47.4%) | mayoria=52.6% | distancia global=0.0119
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.2\s_3\mgm_anonymized_2_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 4
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=8, maximo=755, media=207.50
+Clases por tamano: 8: 1 (25.0%), 11: 1 (25.0%), 56: 1 (25.0%), 755: 1 (25.0%)
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/4 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.1641
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 755 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='3'
+    severity: '0': 379 (50.2%), '1': 376 (49.8%) | mayoria=50.2% | distancia global=0.0125
+  Clase 2: 56 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='2'
+    severity: '0': 38 (67.9%), '1': 18 (32.1%) | mayoria=67.9% | distancia global=0.1641
+  Clase 3: 11 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='1'
+    severity: '0': 6 (54.5%), '1': 5 (45.5%) | mayoria=54.5% | distancia global=0.0310
+  Clase 4: 8 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='4'
+    severity: '0': 4 (50.0%), '1': 4 (50.0%) | mayoria=50.0% | distancia global=0.0145
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.2\s_3\mgm_anonymized_42_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 3
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=19, maximo=755, media=276.67
+Clases por tamano: 19: 1 (33.3%), 56: 1 (33.3%), 755: 1 (33.3%)
+Registros con todos los cuasiidentificadores '*': 19 (2.3%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/3 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.1641
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 755 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='3'
+    severity: '0': 379 (50.2%), '1': 376 (49.8%) | mayoria=50.2% | distancia global=0.0125
+  Clase 2: 56 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='2'
+    severity: '0': 38 (67.9%), '1': 18 (32.1%) | mayoria=67.9% | distancia global=0.1641
+  Clase 3: 19 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 10 (52.6%), '1': 9 (47.4%) | mayoria=52.6% | distancia global=0.0119
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.2\s_3\mgm_anonymized_62_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.2\s_3\mgm_anonymized_82_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 1
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=830, maximo=830, media=830.00
+Clases por tamano: 830: 1 (100.0%)
+Registros con todos los cuasiidentificadores '*': 830 (100.0%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/1 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.0000
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 830 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 427 (51.4%), '1': 403 (48.6%) | mayoria=51.4% | distancia global=0.0000
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.3\s_3\mgm_anonymized_102_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 2
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=290, maximo=540, media=415.00
+Clases por tamano: 290: 1 (50.0%), 540: 1 (50.0%)
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/2 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 555/830 (66.9%)
+  Distancia maxima clase/global (variacion total): 0.2476
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 540 registros; bi_rads_assessment='*', age='51-100', shape='*', margin='*', density='*'
+    severity: '0': 206 (38.1%), '1': 334 (61.9%) | mayoria=61.9% | distancia global=0.1330
+  Clase 2: 290 registros; bi_rads_assessment='*', age='1-50', shape='*', margin='*', density='*'
+    severity: '0': 221 (76.2%), '1': 69 (23.8%) | mayoria=76.2% | distancia global=0.2476
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.3\s_3\mgm_anonymized_22_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 4
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=23, maximo=724, media=207.50
+Clases por tamano: 23: 1 (25.0%), 31: 1 (25.0%), 52: 1 (25.0%), 724: 1 (25.0%)
+Registros con todos los cuasiidentificadores '*': 23 (2.8%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/4 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 441/830 (53.1%)
+  Distancia maxima clase/global (variacion total): 0.2597
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 724 registros; bi_rads_assessment='4-6', age='*', shape='*', margin='*', density='3'
+    severity: '0': 355 (49.0%), '1': 369 (51.0%) | mayoria=51.0% | distancia global=0.0241
+  Clase 2: 52 registros; bi_rads_assessment='4-6', age='*', shape='*', margin='*', density='2'
+    severity: '0': 34 (65.4%), '1': 18 (34.6%) | mayoria=65.4% | distancia global=0.1394
+  Clase 3: 31 registros; bi_rads_assessment='0-3', age='*', shape='*', margin='*', density='3'
+    severity: '0': 24 (77.4%), '1': 7 (22.6%) | mayoria=77.4% | distancia global=0.2597
+  Clase 4: 23 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 14 (60.9%), '1': 9 (39.1%) | mayoria=60.9% | distancia global=0.0942
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.3\s_3\mgm_anonymized_2_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 6
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=5, maximo=724, media=138.33
+Clases por tamano: 5: 1 (16.7%), 7: 1 (16.7%), 11: 1 (16.7%), 31: 1 (16.7%), 52: 1 (16.7%), 724: 1 (16.7%)
+Registros con todos los cuasiidentificadores '*': 5 (0.6%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 1/6 (5/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 442/830 (53.3%)
+  Distancia maxima clase/global (variacion total): 0.4855
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 724 registros; bi_rads_assessment='4-6', age='*', shape='*', margin='*', density='3'
+    severity: '0': 355 (49.0%), '1': 369 (51.0%) | mayoria=51.0% | distancia global=0.0241
+  Clase 2: 52 registros; bi_rads_assessment='4-6', age='*', shape='*', margin='*', density='2'
+    severity: '0': 34 (65.4%), '1': 18 (34.6%) | mayoria=65.4% | distancia global=0.1394
+  Clase 3: 31 registros; bi_rads_assessment='0-3', age='*', shape='*', margin='*', density='3'
+    severity: '0': 24 (77.4%), '1': 7 (22.6%) | mayoria=77.4% | distancia global=0.2597
+  Clase 4: 11 registros; bi_rads_assessment='4-6', age='*', shape='*', margin='*', density='1'
+    severity: '0': 6 (54.5%), '1': 5 (45.5%) | mayoria=54.5% | distancia global=0.0310
+  Clase 5: 7 registros; bi_rads_assessment='4-6', age='*', shape='*', margin='*', density='4'
+    severity: '0': 3 (42.9%), '1': 4 (57.1%) | mayoria=57.1% | distancia global=0.0859
+  Clase 6: 5 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 5 (100.0%) | mayoria=100.0% | distancia global=0.4855
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.3\s_3\mgm_anonymized_42_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 3
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=19, maximo=755, media=276.67
+Clases por tamano: 19: 1 (33.3%), 56: 1 (33.3%), 755: 1 (33.3%)
+Registros con todos los cuasiidentificadores '*': 19 (2.3%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/3 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 427/830 (51.4%)
+  Distancia maxima clase/global (variacion total): 0.1641
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 755 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='3'
+    severity: '0': 379 (50.2%), '1': 376 (49.8%) | mayoria=50.2% | distancia global=0.0125
+  Clase 2: 56 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='2'
+    severity: '0': 38 (67.9%), '1': 18 (32.1%) | mayoria=67.9% | distancia global=0.1641
+  Clase 3: 19 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 10 (52.6%), '1': 9 (47.4%) | mayoria=52.6% | distancia global=0.0119
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.3\s_3\mgm_anonymized_62_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 2
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=290, maximo=540, media=415.00
+Clases por tamano: 290: 1 (50.0%), 540: 1 (50.0%)
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/2 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 555/830 (66.9%)
+  Distancia maxima clase/global (variacion total): 0.2476
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 540 registros; bi_rads_assessment='*', age='51-100', shape='*', margin='*', density='*'
+    severity: '0': 206 (38.1%), '1': 334 (61.9%) | mayoria=61.9% | distancia global=0.1330
+  Clase 2: 290 registros; bi_rads_assessment='*', age='1-50', shape='*', margin='*', density='*'
+    severity: '0': 221 (76.2%), '1': 69 (23.8%) | mayoria=76.2% | distancia global=0.2476
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.3\s_3\mgm_anonymized_82_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 2
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=290, maximo=540, media=415.00
+Clases por tamano: 290: 1 (50.0%), 540: 1 (50.0%)
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/2 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 555/830 (66.9%)
+  Distancia maxima clase/global (variacion total): 0.2476
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 540 registros; bi_rads_assessment='*', age='51-100', shape='*', margin='*', density='*'
+    severity: '0': 206 (38.1%), '1': 334 (61.9%) | mayoria=61.9% | distancia global=0.1330
+  Clase 2: 290 registros; bi_rads_assessment='*', age='1-50', shape='*', margin='*', density='*'
+    severity: '0': 221 (76.2%), '1': 69 (23.8%) | mayoria=76.2% | distancia global=0.2476
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.4\s_3\mgm_anonymized_102_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 5
+Cuases por tamano: 23: 1 (20.0%), 106: 1 (20.0%), 127: 1 (20.0%), 254: 1 (20.0%), 320: 1 (20.0%)
+Registros con todos los cuasiidentificadores '*': 23 (2.8%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/5 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 647/830 (78.0%)
+  Distancia maxima clase/global (variacion total): 0.3668
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 320 registros; bi_rads_assessment='*', age='*', shape='*', margin='1', density='*'
+    severity: '0': 282 (88.1%), '1': 38 (11.9%) | mayoria=88.1% | distancia global=0.3668
+  Clase 2: 254 registros; bi_rads_assessment='*', age='*', shape='*', margin='4', density='*'
+    severity: '0': 77 (30.3%), '1': 177 (69.7%) | mayoria=69.7% | distancia global=0.2113
+  Clase 3: 127 registros; bi_rads_assessment='*', age='*', shape='*', margin='5', density='*'
+    severity: '0': 21 (16.5%), '1': 106 (83.5%) | mayoria=83.5% | distancia global=0.3491
+  Clase 4: 106 registros; bi_rads_assessment='*', age='*', shape='*', margin='3', density='*'
+    severity: '0': 39 (36.8%), '1': 67 (63.2%) | mayoria=63.2% | distancia global=0.1465
+  Clase 5: 23 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 8 (34.8%), '1': 15 (65.2%) | mayoria=65.2% | distancia global=0.1666asiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=23, maximo=320, media=166.00
+Cl
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.4\s_3\mgm_anonymized_22_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 4
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=23, maximo=724, media=207.50
+Clases por tamano: 23: 1 (25.0%), 31: 1 (25.0%), 52: 1 (25.0%), 724: 1 (25.0%)
+Registros con todos los cuasiidentificadores '*': 23 (2.8%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/4 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 441/830 (53.1%)
+  Distancia maxima clase/global (variacion total): 0.2597
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 724 registros; bi_rads_assessment='4-6', age='*', shape='*', margin='*', density='3'
+    severity: '0': 355 (49.0%), '1': 369 (51.0%) | mayoria=51.0% | distancia global=0.0241
+  Clase 2: 52 registros; bi_rads_assessment='4-6', age='*', shape='*', margin='*', density='2'
+    severity: '0': 34 (65.4%), '1': 18 (34.6%) | mayoria=65.4% | distancia global=0.1394
+  Clase 3: 31 registros; bi_rads_assessment='0-3', age='*', shape='*', margin='*', density='3'
+    severity: '0': 24 (77.4%), '1': 7 (22.6%) | mayoria=77.4% | distancia global=0.2597
+  Clase 4: 23 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 14 (60.9%), '1': 9 (39.1%) | mayoria=60.9% | distancia global=0.0942
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.4\s_3\mgm_anonymized_2_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 10
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=5, maximo=488, media=83.00
+Clases por tamano: 5: 2 (20.0%), 6: 1 (10.0%), 7: 1 (10.0%), 11: 1 (10.0%), 20: 1 (10.0%), 26: 2 (20.0%), 236: 1 (10.0%), 488: 1 (10.0%)
+Registros con todos los cuasiidentificadores '*': 5 (0.6%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 1/10 (5/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 558/830 (67.2%)
+  Distancia maxima clase/global (variacion total): 0.4855
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 488 registros; bi_rads_assessment='4-6', age='51-100', shape='*', margin='*', density='3'
+    severity: '0': 179 (36.7%), '1': 309 (63.3%) | mayoria=63.3% | distancia global=0.1477
+  Clase 2: 236 registros; bi_rads_assessment='4-6', age='1-50', shape='*', margin='*', density='3'
+    severity: '0': 176 (74.6%), '1': 60 (25.4%) | mayoria=74.6% | distancia global=0.2313
+  Clase 3: 26 registros; bi_rads_assessment='4-6', age='1-50', shape='*', margin='*', density='2'
+    severity: '0': 21 (80.8%), '1': 5 (19.2%) | mayoria=80.8% | distancia global=0.2932
+  Clase 4: 26 registros; bi_rads_assessment='4-6', age='51-100', shape='*', margin='*', density='2'
+    severity: '0': 13 (50.0%), '1': 13 (50.0%) | mayoria=50.0% | distancia global=0.0145
+  Clase 5: 20 registros; bi_rads_assessment='0-3', age='1-50', shape='*', margin='*', density='3'
+    severity: '0': 18 (90.0%), '1': 2 (10.0%) | mayoria=90.0% | distancia global=0.3855
+  Clase 6: 11 registros; bi_rads_assessment='0-3', age='51-100', shape='*', margin='*', density='3'
+    severity: '0': 6 (54.5%), '1': 5 (45.5%) | mayoria=54.5% | distancia global=0.0310
+  Clase 7: 7 registros; bi_rads_assessment='4-6', age='51-100', shape='*', margin='*', density='4'
+    severity: '0': 3 (42.9%), '1': 4 (57.1%) | mayoria=57.1% | distancia global=0.0859
+  Clase 8: 6 registros; bi_rads_assessment='4-6', age='51-100', shape='*', margin='*', density='1'
+    severity: '0': 3 (50.0%), '1': 3 (50.0%) | mayoria=50.0% | distancia global=0.0145
+  Clase 9: 5 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 5 (100.0%) | mayoria=100.0% | distancia global=0.4855
+  Clase 10: 5 registros; bi_rads_assessment='4-6', age='1-50', shape='*', margin='*', density='1'
+    severity: '0': 3 (60.0%), '1': 2 (40.0%) | mayoria=60.0% | distancia global=0.0855
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.4\s_3\mgm_anonymized_42_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 4
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=81, maximo=379, media=207.50
+Clases por tamano: 81: 1 (25.0%), 180: 1 (25.0%), 190: 1 (25.0%), 379: 1 (25.0%)
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/4 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 647/830 (78.0%)
+  Distancia maxima clase/global (variacion total): 0.3171
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 379 registros; bi_rads_assessment='*', age='*', shape='4', margin='*', density='*'
+    severity: '0': 81 (21.4%), '1': 298 (78.6%) | mayoria=78.6% | distancia global=0.3007
+  Clase 2: 190 registros; bi_rads_assessment='*', age='*', shape='1', margin='*', density='*'
+    severity: '0': 158 (83.2%), '1': 32 (16.8%) | mayoria=83.2% | distancia global=0.3171
+  Clase 3: 180 registros; bi_rads_assessment='*', age='*', shape='2', margin='*', density='*'
+    severity: '0': 149 (82.8%), '1': 31 (17.2%) | mayoria=82.8% | distancia global=0.3133
+  Clase 4: 81 registros; bi_rads_assessment='*', age='*', shape='3', margin='*', density='*'
+    severity: '0': 39 (48.1%), '1': 42 (51.9%) | mayoria=51.9% | distancia global=0.0330
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.4\s_3\mgm_anonymized_62_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 4
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=81, maximo=379, media=207.50
+Clases por tamano: 81: 1 (25.0%), 180: 1 (25.0%), 190: 1 (25.0%), 379: 1 (25.0%)
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/4 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 647/830 (78.0%)
+  Distancia maxima clase/global (variacion total): 0.3171
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 379 registros; bi_rads_assessment='*', age='*', shape='4', margin='*', density='*'
+    severity: '0': 81 (21.4%), '1': 298 (78.6%) | mayoria=78.6% | distancia global=0.3007
+  Clase 2: 190 registros; bi_rads_assessment='*', age='*', shape='1', margin='*', density='*'
+    severity: '0': 158 (83.2%), '1': 32 (16.8%) | mayoria=83.2% | distancia global=0.3171
+  Clase 3: 180 registros; bi_rads_assessment='*', age='*', shape='2', margin='*', density='*'
+    severity: '0': 149 (82.8%), '1': 31 (17.2%) | mayoria=82.8% | distancia global=0.3133
+  Clase 4: 81 registros; bi_rads_assessment='*', age='*', shape='3', margin='*', density='*'
+    severity: '0': 39 (48.1%), '1': 42 (51.9%) | mayoria=51.9% | distancia global=0.0330
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.
+
+================================================================================
+Tabla: results_t-closeness\mgm\arx_optimal\anon_tables\sensitive-severity_l_diversity-None_l_variant-distinct_t_closeness-0.4\s_3\mgm_anonymized_82_0.csv
+Dataset: mgm
+Registros: 830 | Clases de equivalencia: 5
+Cuasiidentificadores: bi_rads_assessment, age, shape, margin, density
+Tamano de clase: minimo=23, maximo=320, media=166.00
+Clases por tamano: 23: 1 (20.0%), 106: 1 (20.0%), 127: 1 (20.0%), 254: 1 (20.0%), 320: 1 (20.0%)
+Registros con todos los cuasiidentificadores '*': 23 (2.8%). Pueden ser supresiones o una clase completamente generalizada.
+
+Atributo sensible: severity
+  Distribucion global: '0': 427 (51.4%), '1': 403 (48.6%)
+  Clases con un unico valor: 0/5 (0/830 registros)
+  Acierto de la mayoria por clase en esta tabla: 647/830 (78.0%)
+  Distancia maxima clase/global (variacion total): 0.3668
+
+Detalle por clase (ordenado por tamano descendente):
+  Clase 1: 320 registros; bi_rads_assessment='*', age='*', shape='*', margin='1', density='*'
+    severity: '0': 282 (88.1%), '1': 38 (11.9%) | mayoria=88.1% | distancia global=0.3668
+  Clase 2: 254 registros; bi_rads_assessment='*', age='*', shape='*', margin='4', density='*'
+    severity: '0': 77 (30.3%), '1': 177 (69.7%) | mayoria=69.7% | distancia global=0.2113
+  Clase 3: 127 registros; bi_rads_assessment='*', age='*', shape='*', margin='5', density='*'
+    severity: '0': 21 (16.5%), '1': 106 (83.5%) | mayoria=83.5% | distancia global=0.3491
+  Clase 4: 106 registros; bi_rads_assessment='*', age='*', shape='*', margin='3', density='*'
+    severity: '0': 39 (36.8%), '1': 67 (63.2%) | mayoria=63.2% | distancia global=0.1465
+  Clase 5: 23 registros; bi_rads_assessment='*', age='*', shape='*', margin='*', density='*'
+    severity: '0': 8 (34.8%), '1': 15 (65.2%) | mayoria=65.2% | distancia global=0.1666
+
+La mayoria por clase describe esta tabla completa, no una evaluacion train/test ni una prediccion real. La distancia usa la distribucion de esta tabla, incluidos todos sus registros; no certifica t-closeness.

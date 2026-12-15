@@ -1,11 +1,12 @@
 
 """
 Plots entropy l-diversity against k, with one subplot per dataset.
+The l_entropy.csv inputs store Shannon entropy in nats; this plot converts it to bits.
 
 Colors identify anonymization methods.
 Line styles identify the type of l-diversity:
-  - results_l-diversity: continuous line (l-diversity, l=2)
-  - results: dotted line (entropy l-diversity, l=threshold)
+  - results_l-diversity: dashed line (l-diversity, l=2)
+  - results_entropy: dash-dot line (entropy l-diversity, l=threshold)
 
 The horizontal theoretical threshold lines are also dotted.
 """
@@ -28,8 +29,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Folder -> (legend label, line style)
 FOLDERS = {
-    "results_l-diversity": ("l-diversity (l=2)", "-"),
-    "results_entropy": ("entropy l-diversity (l=threshold)", ":"),
+    "results_l-diversity": ("l-diversity (l=2)", "--"),
+    "results_entropy": ("entropy l-diversity (l=threshold)", "-."),
 }
 
 # Method -> (legend label, color, marker)
@@ -67,23 +68,23 @@ DATASETS = {
 }
 
 LABELS = {
-    "entropy_l_no_suppressed": "Entropy (l = exp(H))",
-    "min_entropy_no_suppressed": "Min entropy (H = ln(l))",
+    "entropy_l_no_suppressed": "Entropy diversity (l = 2^H)",
+    "min_entropy_no_suppressed": "Minimum entropy H (bits)",
     "distinct_l_no_suppressed": "Distinct l",
 }
 
 
 def _log(values):
     with np.errstate(divide="ignore", invalid="ignore"):
-        return np.log(values)
+        return np.log2(values)
 
 
 SECONDARY_AXIS = {
     "min_entropy_no_suppressed": (
-        np.exp, _log, "Entropy l = exp(H)"
+        np.exp2, _log, "Entropy l = 2^H"
     ),
     "entropy_l_no_suppressed": (
-        _log, np.exp, "Min entropy H = ln(l)"
+        _log, np.exp2, "Minimum entropy H (bits)"
     ),
 }
 
@@ -91,7 +92,7 @@ SECONDARY_AXIS = {
 def threshold_for(column, dataset):
     """Theoretical threshold in the scale of the selected column."""
     if column.startswith("min_entropy") & (dataset in THRESHOLD) & (THRESHOLD[dataset] is not None):
-        return math.log(THRESHOLD[dataset])
+        return math.log2(THRESHOLD[dataset])
 
     if column.startswith("entropy_l"):
         return THRESHOLD[dataset]
@@ -123,6 +124,8 @@ def load():
         # Ensure numerical columns are numeric.
         df["k"] = pd.to_numeric(df["k"], errors="coerce")
         df[Y_COLUMN] = pd.to_numeric(df[Y_COLUMN], errors="coerce")
+        if Y_COLUMN.startswith("min_entropy"):
+            df[Y_COLUMN] = df[Y_COLUMN] / math.log(2)
 
         df = df.dropna(subset=["k", Y_COLUMN])
 
