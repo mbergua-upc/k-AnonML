@@ -35,6 +35,14 @@ class PlotAttributeDisclosureTests(unittest.TestCase):
         self.assertEqual(self.ax.lines[0].get_linestyle(), "-")
         self.assertEqual(self.ax.lines[1].get_linestyle(), "--")
 
+    def test_normalized_mutual_information_uses_its_own_original_reference(self):
+        self.data["norm_mutual_info"] = [0.8, 0.3, 0.2]
+        plot.draw(self.ax, {"k-anonymity": self.data}, "adult", "norm_mutual_info", set())
+        self.assertAlmostEqual(self.ax.lines[0].get_ydata()[0], 0.3)
+        self.assertTrue(pd.isna(self.ax.lines[0].get_ydata()[1]))
+        self.assertEqual(list(self.ax.lines[1].get_ydata()), [0.8, 0.8])
+        self.assertEqual(len(self.ax.lines), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
